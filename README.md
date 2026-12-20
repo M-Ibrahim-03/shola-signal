@@ -2,14 +2,16 @@
 
 Shola Signal is an offline wildlife survey workbench built for Ooty Hacks. Import recordings and camera frames, compare local model suggestions, review unfamiliar observations, and export the evidence behind each decision.
 
+![Shola Signal showing a raccoon detection and the corresponding camera model suggestions](docs/images/shola-demo.jpg)
+
 ## Try the demo
 
 The walkthrough starts with public FieldPack samples. Open **Start field tour** for the guided demo, or choose **Cross-check field evidence** to compare camera boxes or audio suggestions. In **Discovery**, inspect a recurring signal, record a review, and undo it or export the report.
 
 ## Run from source
 
-1. Clone or download this repository. Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
-2. Download `shola-demo-data.zip` from [Releases](https://github.com/M-Ibrahim-03/shola-signal/releases). Extract it into the repository root so `FieldPack/`, `Wildlife-Samples/`, and `.shola/` are adjacent to `app.py`. Keep the attribution files with the samples.
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Clone the repository with `git clone https://github.com/M-Ibrahim-03/shola-signal.git` and open the resulting `shola-signal` folder.
+2. [Download the demo data ZIP](https://github.com/M-Ibrahim-03/shola-signal/releases/download/v1.0.0/shola-demo-data.zip). Extract it into the repository root so `FieldPack/`, `Wildlife-Samples/`, and `.shola/` are adjacent to `app.py`. Keep the attribution files with the samples. The initial setup needs internet access and downloads about 400 MB total, including the demo data and model files.
 3. From the repository root, run
 
    ```sh
@@ -21,6 +23,12 @@ The walkthrough starts with public FieldPack samples. Open **Start field tour** 
 4. Open [Shola Signal](http://127.0.0.1:8888/). The initial setup downloads weights from their publishers and verifies their SHA-256 checksums. Inference runs locally afterward.
 
 On Windows, `Start-Shola-Unified.cmd` also starts the app after setup.
+
+## Customize your installation
+
+Surveys are stored in `unified/local/` and Discovery reviews in `sprint/discovery/local/`. Set `SHOLA_UNIFIED_HOME` and `SHOLA_DISCOVERY_HOME` before launch to use different folders. For a different local port, run `uv run uvicorn unified.server:create_app --factory --host 127.0.0.1 --port 8890` and open that port in your browser.
+
+Import original audio or camera images from **Survey desk**. For a new workspace, choose unique filenames and optionally include a CSV with `Filename,Site,Timestamp` columns. A timestamp with a timezone offset helps when comparing observations across sites.
 
 ## Models and evidence
 
